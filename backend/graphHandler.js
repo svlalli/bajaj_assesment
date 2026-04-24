@@ -135,12 +135,25 @@ function processHierarchies(dataArray) {
             }
         }
         
-        // Cycle component isolated. Requirement: Choose lexicographically smallest node
+        // Cycle component isolated.
         comp.sort();
         const cycleRoot = comp[0];
         
+        // Isolate actual directed cycle loop using parentMap traversal
+        let tracer = cycleRoot;
+        let visitedPath = [];
+        while (!visitedPath.includes(tracer)) {
+            visitedPath.push(tracer);
+            tracer = parentMap[tracer];
+        }
+        let cycleStartIndex = visitedPath.indexOf(tracer);
+        let cycleArrayReversed = visitedPath.slice(cycleStartIndex);
+        let cyclePath = cycleArrayReversed.reverse();
+        cyclePath.push(cyclePath[0]); // close loop
+        
         hierarchies.push({
             "root": cycleRoot,
+            "cycle_path": cyclePath,
             "tree": {},
             "has_cycle": true
         });

@@ -3,7 +3,13 @@ const cors = require('cors');
 const { processHierarchies } = require('./graphHandler');
 
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin: "https://bajaj-lalitha.vercel.app/",
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type"],
+  })
+);
 app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
