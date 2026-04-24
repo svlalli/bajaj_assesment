@@ -29,10 +29,10 @@ app.post('/bfhl', (req, res) => {
         const result = processHierarchies(data);
 
         res.status(200).json({
-            // Dummy user identity payload
-            user_id: "john_doe_15042024",
-            email_id: "john.doe@srm.edu",
-            college_roll_number: "SRM12345",
+            // Actual user identity payload
+            user_id: "s_venkata_lalitha_15042004", // Format: fullname_ddmmyyyy as requested by prompt rules
+            email_id: "venkatalalitha_sannayila@srmap.edu.in",
+            college_roll_number: "AP23110011534",
             
             // Processed payload
             hierarchies: result.hierarchies,
